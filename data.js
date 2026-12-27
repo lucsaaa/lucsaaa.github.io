@@ -1,0 +1,177 @@
+// All words and facts in the game live here. Edit this file to change a project.
+// w = world (0-4), big/small = text on the in-game screen when there is no photo.
+const WORLDS = [
+  { name: "Backstage", sub: "Budapest, where it starts", script: "the early days" },
+  { name: "Showtime", sub: "Event management", script: "lights, please" },
+  { name: "The Campaign Mile", sub: "Strategic marketing", script: "make some noise" },
+  { name: "The Render", sub: "Digital transformation", script: "still loading" },
+  { name: "North", sub: "Stavanger, Norway", script: "plot twist" }
+];
+
+const SHOWS = [
+  { id: "fashion", w: 0, t: "Fashion", script: "event", role: "Planning, sponsors, stage direction, tech",
+    line: "Where I learned that \"five minutes\" is a state of mind.",
+    body: "Major fashion shows for ELLE and Marie Claire. I assisted with creative planning, sponsor coordination, stage direction and technical production. Fashion keeps coming back into my career, and I keep letting it.",
+    facts: ["ELLE", "Marie Claire", "Runway and backstage"], n: 2, cap: ["The ELLE runway", "Marie Claire show"],
+    link: ["Watch the video", "https://www.youtube.com/watch?v=-_s7oRR4cmo"] },
+  { id: "auto", w: 0, t: "Automotive", script: "event", role: "Brand experiences and VIP hospitality",
+    line: "I have no car. I have parked several hundred.",
+    body: "From the Audi Golf Academy and Blue Ribbon sailing race activations to VIP hospitality at GMT events. The proud one: Volkswagen's gatherings at the Hungaroring, including a successful Guinness World Record attempt. Later came campaigns and events for Continental.",
+    facts: ["Guinness World Record attempt, successful", "Hungaroring", "Audi, Volkswagen, Continental"], n: 2, cap: ["Yes, those are cars", "Audi on site"] },
+
+  { id: "microsoft", w: 1, t: "Microsoft", script: "event", role: "Secondary account manager, five years",
+    line: "Three days with the CEO of Microsoft. Nobody asked me to restart anything.",
+    body: "Five years of bringing Microsoft's events to life. The peak was managing Satya Nadella's entire three-day Hungarian visit in 2017, from university events to major conferences. Add the Future Decoded series and a full switch to digital keynotes, demos and webinars.",
+    facts: ["5 years", "Satya Nadella's 3-day visit, 2017", "Future Decoded series"], n: 2, cap: ["Keynote, full house", "Studio set for the digital years"],
+    link: ["Watch the video", "https://vimeo.com/showcase/11447551/video/266839131"] },
+  { id: "nng", w: 1, t: "NNG", script: "event", role: "Co-director, stage to full production",
+    line: "Christmas for 2,000 people. Your family dinner will be fine.",
+    body: "Three years of Christmas parties and Family Days for more than 2,000 guests. I co-directed them from stage choreography to full production, with themes from Star Wars to illusion shows.",
+    facts: ["2,000+ guests", "3 years", "Choreography to production"], n: 2, cap: ["Every lantern hung on purpose", "Tables, tables, tables"],
+    link: ["Watch the video", "https://vimeo.com/513294479"] },
+  { id: "airport", w: 1, t: "Budapest Airport", script: "event", role: "Concept and event lead",
+    line: "The only airport evening where everybody was on time.",
+    body: "The airport's annual award ceremony, built around the theme \"Moments\". Projection mapping, seating planned to serve the view, and a children's choir that made a room full of adults go very quiet. One of my most cherished projects.",
+    facts: ["Projection mapping", "Annual award ceremony", "Children's choir"], n: 2, cap: ["The \"Moments\" wall and the choir", "Same room, warmer mood"],
+    link: ["Watch the video", "https://vimeo.com/266642127"] },
+  { id: "ey", w: 1, t: "EY", script: "event & production", role: "Technical production and video portraits",
+    line: "A gala of four hours and more. I know what every cable was doing.",
+    body: "The Entrepreneur of the Year Award, a recurring favourite. I managed the technical side of a stage production that runs over four hours, and created video portraits of all the nominees. Precise live production on one side, storytelling with inspiring business people on the other.",
+    facts: ["4+ hour live gala", "Video portraits of every nominee", "Recurring project"], n: 2, cap: ["The gala hall", "On the portrait set"],
+    link: ["Watch the video", "https://vimeo.com/686593662"] },
+  { id: "marriott", w: 1, t: "Marriott", script: "event & production", role: "Event manager, then creative director",
+    line: "Checked in as event manager. Checked out as creative director.",
+    body: "I managed Marriott Budapest's customer event series for three years in a row. Then I came back as creative director to lead their employer branding and corporate image films.",
+    facts: ["3 consecutive years", "Employer branding", "Corporate image films"], n: 2, cap: ["The hotel on the Danube", "Event night at the hotel"],
+    link: ["Watch the video", "https://vimeo.com/747284536"] },
+  { id: "w", w: 1, t: "W Budapest", script: "event", role: "Creative lead and event coordination",
+    line: "One opening. Five venues. Zero sitting down.",
+    body: "The first W hotel opening in Hungary. I led the creative process and the event coordination across five venues, mixing technical tricks, strong visuals and performances, including ballet dancers from the Hungarian Dance Academy. Months of planning, one unforgettable night.",
+    facts: ["First W in Hungary", "5 venues at once", "Hungarian Dance Academy"], n: 3, cap: ["DJ in the jungle", "The mural room", "Cocktails and a game"],
+    link: ["Watch the video", "https://vimeo.com/877762713"] },
+  { id: "puma", w: 1, t: "PUMA House", script: "event", role: "Concept, creative lead, onsite management",
+    line: "I got tired just looking at the athletes.",
+    body: "The PUMA House for the 2023 World Athletics Championships in Budapest. I created the concept, led the creative process and ran it onsite: a place for athletes to hang out and for the press to do their job.",
+    facts: ["World Athletics Championships 2023", "Athlete lounge", "Press conferences"], n: 2, cap: ["The mural wall", "The lounge, race on"],
+    link: ["Watch the video", "https://vimeo.com/873602187"] },
+
+  { id: "hello", w: 2, t: "Hello Agency", script: "360 agency experience", role: "Event manager to creative and marketing director",
+    line: "Eight years, one agency, every job in the building.",
+    body: "I started in events and ended up as Creative and Marketing Director. In between: social media, photo shoots, video productions, employer branding, media relations and even custom merchandise. A team of 10+ creatives, and clients who stayed.",
+    facts: ["8 years", "Team of 10+ creatives", "Events, brand, film, social"], n: 2, cap: ["Serious professionals", "From one of the shoots"],
+    link: ["Watch the showreel", "https://vimeo.com/showcase/11447551"], link2: ["Agency film", "https://vimeo.com/297718106"] },
+  { id: "hbo", w: 2, t: "HBO", script: "strategic marketing", role: "Launch campaigns, social, production",
+    line: "We asked Game of Thrones fans for blood. It felt on brand.",
+    body: "Two years of launch campaigns for HBO GO's major series in Hungary, from social strategy and community management to production and events. Proudest of the Game of Thrones blood donation campaign with the Hungarian Red Cross, and the \"Aranyélet\" premiere with a popular local band.",
+    facts: ["2 years", "Blood donation with the Red Cross", "360-degree campaigns"], n: 1, cap: ["The blood donation bus"],
+    link: ["Watch the video", "https://vimeo.com/371851385"] },
+  { id: "bt", w: 2, t: "BT Hungary", script: "strategic marketing", role: "Events, then social, then all of it",
+    line: "They gave me one event. I left with the communication strategy.",
+    body: "Eight years with British Telecom in Hungary. It started with event management, grew into their social media, and ended with me leading the entire communication strategy.",
+    facts: ["8 years", "Events and social media", "Full communication strategy"], n: 3, cap: ["A beach party, indoors", "The dress code", "Out in the metro"],
+    link: ["Watch the video", "https://vimeo.com/917071496"] },
+  { id: "larus", w: 2, t: "Larus", script: "strategic marketing", role: "Digital transformation, photo and video",
+    line: "I shot the food before I ate it. That is discipline.",
+    body: "The complete digital transformation of Larus Restaurant and Event Venue after its rebranding. Social strategy, all photo and video content, and the CMS and WordPress sites, with a different approach for each venue and one brand holding it together.",
+    facts: ["Two venues, one brand", "All photo and video", "WordPress and CMS"], n: 2, cap: ["Best model I ever worked with", "The table"],
+    link: ["See the Instagram", "https://www.instagram.com/larusetterem/"] },
+  { id: "tedx", w: 2, t: "TEDx", script: "strategic marketing", role: "Creative direction and speaker recruitment",
+    line: "I handled everything except standing on the red circle.",
+    body: "Creative direction for TEDx at Budapest Metropolitan University, themed around sustainability. Visual identity, website, all communication materials, plus the speaker recruitment campaign and getting the speakers ready.",
+    facts: ["Sustainability theme", "Visual identity and website", "Speaker recruitment"], n: 2, cap: ["The key visual", "The call for speakers"] },
+  { id: "nilfisk", w: 2, t: "Nilfisk", script: "production", role: "Director, casting, shooting script",
+    line: "I made a ticketing system funny. On purpose.",
+    body: "An internal training video about a ticketing system, which is a sentence that rarely ends well. I led the casting, managed the production team and wrote the shooting script. People learned something and laughed, in that order.",
+    facts: ["Directed", "Casting and script", "Training, with jokes"], n: 2, cap: ["Our hero and his floppy disk", "The opening title"],
+    link: ["Watch the video", "https://vimeo.com/233548742"] },
+
+  { id: "digic", w: 3, t: "DIGIC", script: "digital transformation", role: "Senior account manager, game cinematics",
+    line: "My clients had dragons. And deadlines.",
+    body: "At DIGIC Pictures I managed key accounts in gaming: Activision, Ubisoft, Tencent and Riot Games. I was also in the room for motion capture, voice-over recordings and live streams with international clients, and supported creative direction in the studio.",
+    facts: ["Activision, Ubisoft, Tencent, Riot Games", "Motion capture sessions", "Voice-over and live streams"], n: 0, big: "MOCAP", small: "take 27, obviously",
+    link: ["Watch the video", "https://www.youtube.com/watch?v=c3Q7rJpIGaM"] },
+  { id: "nubu", w: 3, t: "NUBU", script: "brand transformation", role: "Marketing lead",
+    line: "Olympic collection. My event was the checkout page.",
+    body: "I led NUBU's marketing transformation during the launch of their Olympic collection. A new Shopify webshop, a new digital presence and marketing strategies that lifted the brand's luxury positioning.",
+    facts: ["Olympic collection launch", "New Shopify webshop", "Luxury positioning"], n: 2, cap: ["On the runway", "The Olympic collection"], pos: ["50% 6%"],
+    link: ["Watch the video", "https://youtu.be/XXkpVSEwP50"] },
+  { id: "lucza", w: 3, t: "Lucza", script: "my own brand", role: "Founder, maker, photographer, packer",
+    line: "Employee of the month, every month. I'm the only one.",
+    body: "My one-person show: handmade ornaments and accessories inspired by Hungarian folklore. I do the design, the making, the webshop, the content, the product photography and the marketing. It's my creative escape and the best testing ground for new ideas.",
+    facts: ["Handmade, small batches", "Inspired by Hungarian folklore", "Everything done by me"], n: 2, cap: ["Folklore, on your head", "Macramé"], pos: ["50% 4%", "50% 30%"],
+    link: ["Open the Lucza portfolio", "https://issuu.com/lucaurban/docs/lucza_portfolio"] },
+  { id: "flash", w: 3, t: "Flash Award", script: "co-founded", role: "Co-founder",
+    line: "Event people never get applause. So we built them a stage.",
+    body: "I co-founded FLASH Award to celebrate excellence in the events industry. It grew from an idea into a respected award that brings together more than 500 professionals. Concept, partnerships, community, execution.",
+    facts: ["500+ professionals", "Co-founder", "From idea to industry award"], n: 2, cap: ["On stage at the award", "Winners on stage"],
+    link: ["Watch the video", "https://vimeo.com/833962625"] },
+
+  { id: "mice", w: 4, t: "The MICE Guru", script: "new level", role: "Senior event project manager, since 2025",
+    line: "I moved to Norway without a car. Norway found this funny.",
+    body: "I run DMC operations and end-to-end event logistics across Norway and Scandinavia: complex international programmes and incentive trips for global clients such as Volkswagen, COLT and AGI. Many suppliers, many currencies, one weather forecast nobody trusts.",
+    facts: ["Norway and Scandinavia", "Incentives and corporate events", "Volkswagen, COLT, AGI"], n: 0, big: "HEI, NORGE", small: "the forecast is a suggestion" },
+  { id: "saga", w: 4, t: "Saga of the North", script: "Asian Paints", role: "Event project manager and gala production",
+    line: "1,500 guests met the fjords. The fjords behaved.",
+    body: "A two-week incentive for Asian Paints with around 1,500 guests in two groups, travelling through Flåm, Bergen, Stavanger and more. My part included the AV and technical production for the gala evenings in Stavanger.",
+    facts: ["About 1,500 guests", "Two groups, two weeks", "Flåm, Bergen, Stavanger"], n: 0, big: "1,500", small: "guests, two groups, two weeks" },
+  { id: "aia", w: 4, t: "AIA in Oslo", script: "event", role: "Event project management",
+    line: "1,100 people, five days, one city. Nobody lost. I counted.",
+    body: "A five-day event programme in Oslo for AIA Singapore with around 1,100 guests. When that many people want dinner at the same time, a seating plan becomes a form of art.",
+    facts: ["About 1,100 guests", "5-day programme", "Oslo"], n: 0, big: "1,100", small: "guests, five days, Oslo" },
+  { id: "arctic", w: 4, t: "Arctic Finland", script: "VIP programme", role: "Programme design and operations",
+    line: "I booked an icebreaker. As one does.",
+    body: "A multi-city VIP trip through Finland for around 92 participants: Rovaniemi, Kemi, Saariselkä and Helsinki, with a real icebreaker cruise in the middle. Rooms, transfers, menus, activities and tour managers, all at temperatures that test friendships.",
+    facts: ["About 92 participants", "Rovaniemi, Kemi, Saariselkä, Helsinki", "Icebreaker cruise"], n: 0, big: "BRRR", small: "92 guests, one icebreaker" },
+  { id: "shesteams", w: 4, t: "SheSTEAMs", script: "volunteering", role: "Volunteer project manager, PWN Norway",
+    line: "Unpaid. Best paid work I do.",
+    body: "With PWN Norway I organised the SheSTEAMs hackathon in Oslo and wrote its \"How might we use AI to\" challenges. I also worked on the marketing for SheSTEAMs 2026 in Stavanger and Oslo: outreach, testimonials, social media and partners.",
+    facts: ["Oslo hackathon", "PWN Norway", "Outreach and social media"], n: 0, big: "HOW MIGHT WE?", small: "SheSTEAMs hackathon, Oslo" }
+];
+
+// Skills picked up along the way
+const SKILLS = ["Crisis management", "Stage direction", "Budget management", "Stakeholder management", "Creative direction", "Negotiation", "Art direction", "Team leadership", "Video production", "Client relations", "PR and media", "Visual storytelling", "Social media strategy", "Brand identity", "Employer branding", "Photography", "Performance marketing", "SEO and SEM", "Shopify", "Adobe Creative Cloud", "AI tools", "Notion", "Project management", "Cultural awareness", "Agile", "Python and SQL (in progress)"];
+
+const SECRETS = [
+  { id: "camino", t: "Walking", s: "I walk for fun. Including the El Camino." },
+  { id: "chess", t: "Chess", s: "I play chess. My usual opponent is the calendar." },
+  { id: "tower", t: "Air traffic control", s: "I took on FEAST, the air traffic controller selection test. Out of curiosity." },
+  { id: "sitar", t: "Instruments", s: "I collect instruments I can't play. The neighbours like the second half." },
+  { id: "yarn", t: "Yarn", s: "Knitting, crochet, macramé. I started with macramé tiaras, because scarves were too obvious." },
+  { id: "camera", t: "Camera", s: "Fujifilm in hand, Norway in front. Still learning, enjoying all of it." }
+];
+
+const CHARS = [
+  { id: "producer", name: "The Producer", perk: "Runs faster. Has already called the supplier." },
+  { id: "director", name: "The Creative Director", perk: "Hold jump to float. Nobody knows how it's budgeted." },
+  { id: "maker", name: "The Maker", perk: "Jumps higher. Fully powered by wool." }
+];
+
+const FOES = {
+  creep: { name: "scope creep", hp: 1, win: "Scope creep: contained." },
+  mail: { name: "Friday 16:59 email", hp: 1, win: "16:59 email: answered at 16:58." },
+  rain: { name: "rain forecast", hp: 1, win: "Rain: plan B was already set up." },
+  cable: { name: "missing adapter", hp: 1, win: "Missing adapter: it was in my bag." },
+  boss: { name: "\"one small change\"", hp: 3, win: "One small change: handled. All nine of them." }
+};
+const OUCH = ["Noted in the risk register.", "This was not in the brief.", "Fine. Everything is fine.", "We'll laugh about this in 2030.", "Small detour. Still on schedule."];
+const WET = ["Wet, but on schedule.", "Not the water feature we planned.", "Quick swim. Moving on."];
+
+const CV = {
+  jobs: [
+    ["2025 to now", "Senior Event Project Manager", "The MICE Guru, Stavanger", "DMC operations and end-to-end event logistics across Norway and Scandinavia."],
+    ["2022 to 2025", "Creative and Marketing Director", "Hello Agency", "Led a team of 10+ creatives and award-winning campaigns for HoReCa, IT and tourism."],
+    ["2021", "Communications and Event Expert", "Astron Informatics", "Better internal and external communication in an agile IT company."],
+    ["2020", "Senior Account Manager", "DIGIC Pictures", "Key gaming accounts: Activision, Ubisoft, Tencent and Riot Games."],
+    ["2020", "Marketing Lead", "NUBU", "Brand transformation, e-commerce launch and the Olympic collection campaign."],
+    ["2015 to 2020", "Senior Event Manager to Head of Communications", "Hello Agency", "Corporate launches, fashion shows and industry gatherings, then the marketing team."],
+    ["2013 to 2015", "Junior Event Manager and Event Assistant", "Special Event agency", "Events for 50 to 3,000 people with Porsche, Hungaria, ELLE and Marie Claire."]
+  ],
+  edu: [
+    ["2015 to 2017", "Master's in Communication and Media Studies", "Budapest Metropolitan University"],
+    ["2008 to 2012", "Bachelor's in Commerce and Marketing", "Budapest Business University"]
+  ],
+  certs: ["The Fundamentals of Digital Marketing, Google", "Foundations of Project Management", "Total Quality Manager (TQM)", "Applied PPC Marketing", "Digital Content Strategy", "Event Management Excellence", "Responsive Web Design, freeCodeCamp"],
+  langs: [["Hungarian", "native, including the swearing"], ["English", "full professional"], ["German", "limited working"], ["Norwegian", "in progress, every day"], ["French", "elementary"]],
+  tools: ["Adobe Creative Cloud", "AI tools", "Jira, Confluence, Trello", "Notion", "ClickUp", "WordPress and CMS", "Shopify", "Google Analytics and Ads", "Microsoft Office", "Slack", "HTML basics", "Python and SQL, in progress"],
+  fields: ["Events", "Gaming", "Luxury brands and hotels", "Fashion and beauty", "Automotive", "HoReCa", "IT and technology", "E-commerce", "Entertainment"]
+};

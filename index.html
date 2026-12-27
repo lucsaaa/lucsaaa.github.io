@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luca Urban, the playable portfolio</title>
+<meta name="description" content="15 years of events as a platform game. Run from Budapest to Stavanger and switch on 24 stages, one per project.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=Ms+Madi&display=swap">
+<style>
+/* Portfolio brand: black, bone, orange-red, Anton + signature script. One palette in both themes. */
+:root{color-scheme:light;--ink:#0d0c0b;--bone:#e6e7d8;--red:#ff3d00;--deep:#c42f00;--soft:#d3d4c4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.an{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+.sc{font-family:"Ms Madi",cursive;font-weight:400;line-height:1}
+button,.btn{font:700 16px/1.2 Inter,system-ui,sans-serif;min-height:48px;padding:12px 20px;border:0;border-radius:0;background:var(--ink);color:var(--bone);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;touch-action:manipulation}
+.btn.r,button.r{background:var(--red);color:var(--ink)}.btn.o,button.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button:hover,.btn:hover{filter:brightness(1.12)}:focus-visible{outline:3px solid var(--red);outline-offset:3px}.r:focus-visible{outline-color:var(--ink)}
+#hud,#pad,#title,canvas{user-select:none;-webkit-user-select:none}
+canvas#g{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+[hidden]{display:none!important}
+.ff{flex:none;width:24px;height:15px;fill:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="g" aria-label="Side-scrolling game. Every project in it is also available under All work."></canvas>
+
+<style>
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+#title>*{pointer-events:auto}
+#title header{background:var(--ink);height:clamp(112px,min(23vw,31vh),330px);position:relative;pointer-events:none}
+#title h1{position:absolute;left:0;right:0;bottom:0;transform:translateY(24%);text-align:center;color:var(--bone);font-size:min(21.6vw,34vh,350px);line-height:1;letter-spacing:-.01em;white-space:nowrap;text-transform:uppercase}
+#title .sc{position:absolute;left:0;right:0;bottom:-.95em;text-align:center;color:var(--red);font-size:clamp(46px,min(11vw,17vh),140px);white-space:nowrap;transform:rotate(-4deg);-webkit-text-stroke:1px var(--red)}
+#title claude-share{position:absolute;right:12px;top:10px;--claude-color:var(--bone);--claude-background:transparent;pointer-events:auto}
+#cast{display:flex;justify-content:center;align-items:flex-end;margin-top:auto;height:0;gap:clamp(0px,2vw,30px)}
+#cast button{background:none;padding:0;min-height:0;position:relative;top:4px;filter:none}
+#cast canvas{display:block;width:clamp(104px,15vw,160px);aspect-ratio:1/1.15}
+#cast button:focus-visible{outline-offset:-4px}
+#panel{background:var(--bone);padding:14px 16px 18px;text-align:center}
+#panel h2{font-size:26px;text-transform:uppercase}
+#panel p{margin:2px 0 12px}
+#panel nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#panel small{display:block;margin-top:12px;font-size:14px;color:#4b4a42}
+@media(max-width:560px){#panel nav button{flex:1 1 44%;padding-inline:10px}#panel nav #skip{flex-basis:100%}}
+@media(max-height:480px){#panel{display:grid;grid-template-columns:auto 1fr;gap:0 20px;align-items:center;text-align:left;padding:8px 16px}#panel p{margin:0;font-size:14px}#panel small{display:none}#panel h2{font-size:20px}#panel nav{grid-row:1/3;grid-column:2;justify-content:flex-end;flex-wrap:nowrap}#title header{height:25vh}#title h1{font-size:min(21.6vw,27vh)}#cast canvas{width:92px}#panel nav button{min-height:44px;padding:8px 14px;flex:0 1 auto!important}}
+</style>
+<section id="title" aria-label="Start">
+  <header><h1>Luca Urban</h1><div class="sc">the playable portfolio</div><claude-share></claude-share></header>
+  <div id="cast" role="radiogroup" aria-label="Choose your Luca"></div>
+  <div id="panel">
+    <div><h2 id="cname">The Producer</h2><p id="cperk">Runs faster. Has already called the supplier.</p></div>
+    <nav><button class="r" id="play">Play with sound</button><button id="mute">Play muted</button><button class="o" id="skip">No time? Just show me the work</button></nav>
+    <small id="how">Choose your Luca. Arrows or WASD to run, space to jump, twice for a double jump.</small>
+  </div>
+</section>
+
+<style>
+#hud{position:fixed;left:0;right:0;top:0;padding:10px 12px;display:flex;gap:8px;align-items:center;pointer-events:none;z-index:3}
+#hud>*{pointer-events:auto}
+#hud button{min-height:44px;padding:8px 14px;font-size:15px}
+#count{background:var(--bone);min-height:44px;padding:4px 14px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;white-space:nowrap}
+#count b{flex:none;font:400 24px/1 Anton,Impact,sans-serif;color:var(--deep)}
+#count i{font-style:normal}#hud button{white-space:nowrap}
+#track{flex:1;height:44px;position:relative;margin:0 8px;pointer-events:none}
+#track svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#snd{width:46px;padding:0!important}#snd svg{width:22px;height:22px;stroke:var(--bone);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:620px){#count i{display:none}#count{padding:4px 11px}#track{visibility:hidden;margin:0;flex:1 1 0}#hud button{padding:8px 11px}}
+#banner{position:fixed;left:0;right:0;top:19%;text-align:center;pointer-events:none;color:var(--bone);opacity:0;transition:opacity .35s}
+#banner.on{opacity:1}
+#banner h2{font-size:clamp(52px,13vw,150px);text-transform:uppercase;text-shadow:0 5px 0 rgba(13,12,11,.55);padding:0 12px}
+#banner .sc{font-size:clamp(38px,8vw,88px);color:var(--red);margin-top:-.42em;-webkit-text-stroke:1px var(--red);transform:rotate(-4deg)}
+#banner p{display:inline-block;margin:10px 0 0;background:var(--ink);padding:5px 14px;font-weight:600}
+#banner[data-w="2"] .sc{color:var(--ink);-webkit-text-stroke-color:var(--ink)}
+#banner[data-w="3"] h2{color:var(--ink);text-shadow:none}
+#say{position:fixed;left:0;top:0;max-width:min(270px,72vw);background:var(--bone);padding:9px 14px;font-weight:600;font-size:15px;line-height:1.35;pointer-events:none;opacity:0;transition:opacity .16s;border-radius:16px;border:2px solid var(--ink);z-index:2;width:max-content}
+#say.on{opacity:1}
+#say::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;background:var(--bone);border:solid var(--ink);border-width:0 2px 2px 0;transform:translateX(-50%) rotate(45deg)}
+#ticket{position:fixed;left:50%;bottom:22px;width:min(660px,calc(100vw - 24px));transform:translate(-50%,18px);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--bone);z-index:2;filter:drop-shadow(0 8px 0 rgba(13,12,11,.35))}
+#ticket.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#ticket div{padding:12px 18px 14px;border-right:3px dashed var(--ink)}
+#ticket h3{font-size:28px;text-transform:uppercase;color:var(--deep)}
+#ticket p{margin:3px 0 0;font-size:16px;line-height:1.35;font-weight:600}
+#ticket button{height:100%;background:var(--red);color:var(--ink);flex-direction:column;gap:2px;padding:10px 18px}
+#ticket kbd{font:600 13px Inter,sans-serif;opacity:.8}
+#pad{position:fixed;left:0;right:0;bottom:0;height:150px;display:flex;justify-content:space-between;align-items:center;padding:0 16px 14px;pointer-events:none;z-index:3}
+#pad div{display:flex;gap:12px}
+#pad button{pointer-events:auto;width:78px;height:78px;border-radius:50%;background:rgba(230,231,216,.93);padding:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;box-shadow:0 5px 0 rgba(13,12,11,.5)}
+#pad button.dn{transform:translateY(4px);box-shadow:none;background:var(--red)}
+#pad #bj{width:96px;height:96px;background:var(--red);color:var(--ink);font:400 24px Anton,Impact,sans-serif}
+#pad #bj.dn{background:var(--bone)}
+#pad svg{width:30px;height:30px;fill:var(--ink)}
+.touch #ticket.up,#ticket.up{bottom:auto;top:66px;transform:translate(-50%,-14px)}#ticket.up.on{transform:translate(-50%,0)}
+#ticket.up h3{font-size:22px}#ticket.up p{font-size:15px}#ticket.up div{padding:9px 14px 11px}#ticket.up button{padding:8px 14px;font-size:15px}
+.touch #ticket kbd{display:none}
+@media(max-height:480px){#ticket.up{left:auto;right:12px;top:62px;width:330px;transform:translateY(-10px)}#ticket.up.on{transform:none}#pad{height:112px}#pad button{width:66px;height:66px}#pad #bj{width:78px;height:78px}#banner{top:16%}}
+</style>
+<div id="hud" hidden>
+  <div id="count"><b id="nlit">0</b><span>of 24<i> shows</i> lit</span></div>
+  <div id="track" aria-hidden="true"></div>
+  <button id="bwork">All work</button><button id="babout">About</button>
+  <button id="snd" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path id="snw" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg></button>
+</div>
+<div id="banner" aria-live="polite"><h2></h2><div class="sc"></div><p></p></div>
+<div id="say" role="status"></div>
+<div id="ticket"><div><h3></h3><p></p></div><button id="topen">Open<kbd>or press E</kbd></button></div>
+<div id="pad" hidden>
+  <div><button id="bl" aria-label="Run left"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></button><button id="br" aria-label="Run right"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></button></div>
+  <button id="bj">Jump</button>
+</div>
+
+<style>
+dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--bone);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:var(--ink)}
+dialog .in{max-width:1240px;margin:0 auto;padding:clamp(18px,3.4vw,44px) clamp(16px,4vw,52px) 48px}
+.x{position:fixed;top:0;right:0;z-index:5;width:56px;height:56px;padding:0;background:var(--ink)}
+.x svg{width:24px;height:24px;stroke:var(--red);stroke-width:4;fill:none}
+@media(pointer:fine){.x{right:16px}}
+.big{color:var(--red);font-size:clamp(58px,14.5vw,190px);text-transform:uppercase;line-height:.98;margin-right:44px;overflow-wrap:anywhere}
+.big+.sc{font-size:clamp(46px,8.4vw,112px);margin:-.52em 0 .3em .3em;transform:rotate(-3deg);-webkit-text-stroke:.6px currentColor}
+#card .ph{display:grid;gap:8px;grid-template-columns:repeat(6,minmax(0,1fr))}
+#card figure{margin:0;position:relative;grid-column:span 3;background:var(--soft)}
+#card figure:first-child{grid-column:span 6}
+#card img,#card figure canvas{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:3/2}
+#card .n1 img,#card figure:first-child canvas{aspect-ratio:16/9}
+#card figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--bone);font-size:13px;font-weight:600;padding:4px 10px}
+#card .tx .role{font-weight:700;font-size:17px;margin:0 0 6px}
+#card .tx blockquote{font:400 clamp(26px,3.4vw,38px)/1.14 Anton,Impact,sans-serif;margin:0 0 16px;text-wrap:balance}
+#card .tx p{max-width:62ch}
+.fl{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:8px}
+.fl li{display:flex;gap:11px;align-items:baseline;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+@media(min-width:820px){#card .sp{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:40px;align-items:start}#card .n2 figure:nth-child(2){grid-column:span 6}#card .n2 figure:nth-child(2) img{aspect-ratio:16/9}}
+@media(max-width:819px){#card .n2 figure:nth-child(2){grid-column:span 6}#card .tx{margin-top:20px}}
+@media(max-width:560px){#card .acts>*{flex:1 1 100%}}
+</style>
+<dialog id="card" aria-labelledby="ct"><button class="x" data-x aria-label="Close"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="in"><h2 class="big" id="ct"></h2><div class="sc" id="cs"></div><div class="sp"><div class="ph" id="cph"></div><div class="tx"><p class="role" id="cr"></p><blockquote id="cq"></blockquote><p id="cb"></p><ul class="fl" id="cf"></ul><div class="acts" id="ca"></div></div></div></div>
+</dialog>
+
+<style>
+#work .grp{margin-top:34px}
+#work .grp h3{font-size:clamp(28px,4.4vw,48px);text-transform:uppercase}
+#work .grp h3+p{margin:2px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,44vw),1fr));gap:12px}
+.tile{display:block;padding:0;background:var(--ink);color:var(--bone);text-align:left;position:relative}
+.tile img,.tile canvas{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.tile b{display:block;font:400 clamp(20px,2.4vw,28px)/1.06 Anton,Impact,sans-serif;text-transform:uppercase;padding:11px 12px 3px}
+.tile span{display:block;font-size:14px;font-weight:400;line-height:1.35;padding:0 12px 14px}
+.tile i{position:absolute;right:0;top:0;background:var(--red);color:var(--ink);font:700 13px Inter,sans-serif;padding:5px 9px}
+.lead{font-size:18px;max-width:60ch;margin:0 0 18px}
+</style>
+<dialog id="work" aria-labelledby="wt"><button class="x" data-x aria-label="Close"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="in"><h2 class="big" id="wt">Projects</h2><div class="sc">all twenty-four</div><p class="lead">Fifteen years, two countries, one very full calendar. Pick a show for the story, or let the game take you there.</p><div class="acts"><button class="r" data-go="play">Play the game</button><button data-go="about">About Luca</button><button class="o" data-go="contact">Contact</button></div><div id="tiles"></div></div>
+</dialog>
+
+<style>
+#about .hero{display:grid;gap:22px}
+#about .hero img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+#about .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:20px 0 22px}
+#about .nums b{display:block;font:400 clamp(44px,6vw,78px)/1 Anton,Impact,sans-serif;color:var(--red)}
+#about h3{font-size:clamp(28px,4vw,46px);text-transform:uppercase;margin:44px 0 14px}
+.log{border-top:3px solid var(--ink)}
+.log>div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:14px 0;border-bottom:1px solid #a9ab9a}
+.log time{font:400 20px/1.3 Anton,Impact,sans-serif;color:var(--deep)}
+.log b{font-size:18px}.log p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{padding:7px 13px;box-shadow:inset 0 0 0 2px var(--ink);font-weight:600;font-size:15px}
+.chips li.got{background:var(--red);box-shadow:none}
+.two{display:grid;gap:0 48px}
+.off{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+.off div{background:var(--ink);color:var(--bone);padding:16px 18px;display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center}
+.off canvas{width:58px;height:58px}.off b{font:400 22px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}.off p{margin:2px 0 0;font-size:15px}
+@media(min-width:780px){#about .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px;align-items:center}.log>div{grid-template-columns:170px minmax(0,1fr)}.log time{grid-row:1/3}.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<dialog id="about" aria-labelledby="at"><button class="x" data-x aria-label="Close"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="in"><h2 class="big" id="at">Luca Urban</h2><div class="sc">character sheet</div>
+    <div class="hero"><img src="img/luca.jpg" alt="Portrait of Luca Urban" loading="lazy"><div>
+      <p class="lead">Class: Swiss Army knife. I make events, brands and stories happen, then I check that the cables work. From AAA game studios and car brands to luxury hotels and fashion houses, and now corporate groups who meet a fjord for the first time.</p>
+      <div class="nums"><div><b>15</b>years in events and marketing</div><div><b>400+</b>events produced</div><div><b>10+</b>creatives on my team</div><div><b>5</b>languages, two of them brave</div></div>
+      <div class="acts"><button class="r" data-go="contact">Work with me</button><button data-go="work">See the projects</button></div></div></div>
+    <h3>Quest log</h3><div class="log" id="jobs"></div>
+    <h3>Abilities</h3><p>The filled ones have been collected in the game. The empty ones I have too.</p><ul class="chips" id="skills"></ul>
+    <div class="two"><div><h3>Inventory</h3><ul class="chips" id="tools"></ul></div><div><h3>Regions explored</h3><ul class="chips" id="fields"></ul></div></div>
+    <div class="two"><div><h3>Training</h3><div class="log" id="edu"></div></div><div><h3>Languages</h3><div class="log" id="langs"></div></div></div>
+    <h3>Badges</h3><ul class="chips" id="certs"></ul>
+    <h3>Off duty</h3><div class="off" id="off"></div>
+    <p style="margin-top:36px"><button class="o" id="reset">Start the game over</button></p></div>
+</dialog>
+
+<style>
+#contact .in{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+#contact @media(pointer:fine){.x{right:16px}}
+.big{color:var(--red);margin-right:0}
+#contact .lead{margin-top:6px}
+#contact ul{list-style:none;padding:0;margin:8px 0 26px;border-top:3px solid var(--ink)}
+#contact li a{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr);gap:12px;padding:16px 0;border-bottom:1px solid #a9ab9a;color:inherit;text-decoration:none;align-items:baseline}
+#contact li a:hover span{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px}
+#contact li b{font:400 clamp(20px,3vw,30px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase}#contact li span{font-size:clamp(16px,2.4vw,22px);font-weight:600;overflow-wrap:anywhere}
+#score{background:var(--ink);color:var(--bone);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:16px 18px;margin:0 0 24px}
+#score b{display:block;font:400 clamp(28px,5vw,50px)/1 Anton,Impact,sans-serif;color:var(--red)}#score div{font-size:14px;line-height:1.3}
+@media(max-width:520px){#score{grid-template-columns:repeat(2,minmax(0,1fr))}#contact li a{grid-template-columns:1fr;gap:2px}}
+</style>
+<dialog id="contact" aria-labelledby="lt"><button class="x" data-x aria-label="Close"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <div class="in"><h2 class="big" id="lt">Let's work</h2><div class="sc">together</div><p class="lead" id="ll">Got an event, a campaign or an impossible Tuesday? Good. I like those.</p>
+    <div id="score" hidden></div>
+    <ul><li><a href="https://www.linkedin.com/in/urbanluca/" target="_blank" rel="noopener"><b>LinkedIn</b><span>linkedin.com/in/urbanluca</span></a></li><li><a href="https://vimeo.com/showcase/11447551" target="_blank" rel="noopener"><b>Showreel</b><span>vimeo.com/showcase/11447551</span></a></li><li><a href="https://www.instagram.com/lucsaa/" target="_blank" rel="noopener"><b>Photography</b><span>instagram.com/lucsaa</span></a></li></ul>
+    <div class="acts"><button class="r" id="cmail">Message me on LinkedIn</button><button data-go="work">All 24 projects</button><button class="o" data-go="play">Back to the game</button></div></div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
