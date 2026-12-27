@@ -164,7 +164,7 @@ const CV = {
     ["2020", "Senior Account Manager", "DIGIC Pictures", "Key gaming accounts: Activision, Ubisoft, Tencent and Riot Games."],
     ["2020", "Marketing Lead", "NUBU", "Brand transformation, e-commerce launch and the Olympic collection campaign."],
     ["2015 to 2020", "Senior Event Manager to Head of Communications", "Hello Agency", "Corporate launches, fashion shows and industry gatherings, then the marketing team."],
-    ["2013 to 2015", "Junior Event Manager and Event Assistant", "Special Event agency", "Events for 50 to 3,000 people with Porsche, Hungaria, ELLE and Marie Claire."]
+    ["2012 to 2015", "Junior Event Manager and Event Assistant", "Special Event agency", "Events for 50 to 3,000 people with Porsche, Hungaria, ELLE and Marie Claire."]
   ],
   edu: [
     ["2015 to 2017", "Master's in Communication and Media Studies", "Budapest Metropolitan University"],
