@@ -134,9 +134,9 @@ const SKILLS = ["Crisis management", "Stage direction", "Budget management", "St
 const SECRETS = [
   { id: "drive", t: "Driving", s: "Driving licence: yes. Very good driver: also yes." },
   { id: "chess", t: "Chess", s: "I play chess. Judit Polgár is Hungarian too, so the bar is high." },
-  { id: "camino", t: "El Camino", s: "I walked the El Camino. And 142.3 km across Scotland, in seven days." },
+  { id: "camino", t: "El Camino", s: "I walked El Camino. And 142.3 km through the Scottish Highlands, in seven days." },
   { id: "tower", t: "Air traffic control", s: "I took FEAST, the test they use to pick air traffic controllers." },
-  { id: "sitar", t: "Instruments", s: "I collect instruments I can't play. Yet." },
+  { id: "sitar", t: "Instruments", s: "I've learned a lot of instruments. Please don't ask for a concert." },
   { id: "games", t: "Video games", s: "Baldur's Gate 3, God of War, Tekken 3. And yes, I worked in the industry too." },
   { id: "yarn", t: "Yarn", s: "Knitting, crochet, macramé. Hungarian tulips and Norwegian stars, in the same scarf." },
   { id: "camera", t: "Photography", s: "Fujifilm in hand, Norway in front. The results are on Instagram, @lucsaa." }
