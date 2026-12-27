@@ -142,6 +142,15 @@ const SECRETS = [
   { id: "camera", t: "Photography", s: "Fujifilm in hand, Norway in front. The results are on Instagram, @lucsaa." }
 ];
 
+const CAST = [
+  { id: "caller", t: "The Show Caller", bg: "#ff3d00", s: "Black clothes, headset, no chair. Says \"go\" and the whole room moves. Once sat the test for air traffic controllers, which explains a lot." },
+  { id: "gamer", t: "The Gamer", bg: "#c9b6f0", s: "Loved video games so much that she went to work in them. Still plays. Calls it research." },
+  { id: "knitter", t: "The Knitter", bg: "#8fdccb", s: "Runs a scarf like a production: a plan, a deadline, and a colour change on the last day. Has her own handmade brand, <a href=\"https://www.instagram.com/lucza.design/\" target=\"_blank\" rel=\"noopener\">Lucza</a>." },
+  { id: "photographer", t: "The Photographer", bg: "#1f5f73", s: "Will wait forty minutes for the right light. No lighting crew has ever been given that long." },
+  { id: "wanderer", t: "The Wanderer", bg: "#ffd9ad", s: "Walked El Camino. No run sheet, no radio, and nobody asking for the vegetarian menu." },
+  { id: "orchestra", t: "The Orchestra", bg: "#7a1f3d", s: "Collects instruments she can't play. The concert keeps getting postponed." }
+];
+
 const CHARS = [
   { id: "producer", name: "The Producer", perk: "Runs faster. Has already called the supplier." },
   { id: "director", name: "The Creative Director", perk: "Hold jump to float. Nobody knows how it's budgeted." },
