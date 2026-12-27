@@ -189,6 +189,9 @@ const CV = {
     ["Yarn tools", "Finds where a crochet row went wrong, plus two knitting patterns of mine with a row tracker", "https://lucsaaa.github.io/lucza-yarn-tools/"],
     ["The Thought Workshop", "A to-do board that plans the day around the energy you have", "https://thought-forge-workshop.lovable.app"],
     ["Ye Olde Translator", "Modern English in, medieval English out, in 19 voices", "https://thee-thy-translator.lovable.app"],
+    ["Little animations", "Five short films drawn in code, from the light in Tromsø to a card that knits itself", "https://lucsaaa.github.io/little-animations/"],
+    ["Tarot Journal", "A diary for people who think with cards, with the moon calculated in the browser", "https://lucsaaa.github.io/tarot-journal/"],
+    ["Chronicle Forge", "A life RPG with real dice, eight realms and quests outside", "https://github.com/lucsaaa/chronicle-forge-demo"],
     ["Home screen widgets", "Three iPhone widgets, from the weather to Norwegian idioms", "https://github.com/lucsaaa/home-screen-widgets"]
   ],
   jobs: [
