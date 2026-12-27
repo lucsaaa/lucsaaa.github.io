@@ -111,17 +111,17 @@ const SHOWS = [
     body: "I run DMC operations and end-to-end event logistics across Norway and Scandinavia: complex international programmes and incentive trips for global clients such as Volkswagen, COLT and AGI. Many suppliers, many currencies, one weather forecast nobody trusts.",
     facts: ["Norway and Scandinavia", "Incentives and corporate events", "Volkswagen, COLT, AGI"], n: 0, big: "HEI, NORGE", small: "the forecast is a suggestion" },
   { id: "saga", w: 4, t: "Saga of the North", script: "Asian Paints", role: "Event project manager and gala production",
-    line: "1,500 guests met the fjords. The fjords behaved.",
-    body: "A two-week incentive for Asian Paints with around 1,500 guests in two groups, travelling through Flåm, Bergen, Stavanger and more. My part included the AV and technical production for the gala evenings in Stavanger.",
-    facts: ["About 1,500 guests", "Two groups, two weeks", "Flåm, Bergen, Stavanger"], n: 0, big: "1,500", small: "guests, two groups, two weeks" },
+    line: "633 guests met the fjords. The fjords behaved.",
+    body: "An incentive for Asian Paints in May 2026: 633 guests in two groups, through Bergen, Flåm, Voss and Stavanger. My part included the boats on the Lysefjord, and the AV and technical production for the gala evenings in Stavanger.",
+    facts: ["633 guests, two groups", "May 2026", "Bergen, Flåm, Voss, Stavanger"], n: 0, big: "633", small: "guests, two groups, two weeks" },
   { id: "aia", w: 4, t: "AIA in Oslo", script: "event", role: "Event project management",
-    line: "1,100 people, five days, one city. Nobody lost. I counted.",
-    body: "A five-day event programme in Oslo for AIA Singapore with around 1,100 guests. When that many people want dinner at the same time, a seating plan becomes a form of art.",
-    facts: ["About 1,100 guests", "5-day programme", "Oslo"], n: 0, big: "1,100", small: "guests, five days, Oslo" },
+    line: "1,000 people at one dinner. Nobody lost. I counted.",
+    body: "A five-day programme in Oslo for AIA Singapore in September 2025, with a gala dinner for 1,000 guests. I worked on the gala, from stage and tech to entertainment and seating, and on the CEO dinner two days before.",
+    facts: ["Gala dinner for 1,000", "5-day programme", "Oslo, September 2025"], n: 0, big: "1,000", small: "guests at one gala dinner, Oslo" },
   { id: "arctic", w: 4, t: "Arctic Finland", script: "VIP programme", role: "Programme design and operations",
     line: "I booked an icebreaker. As one does.",
-    body: "A multi-city VIP trip through Finland for around 92 participants: Rovaniemi, Kemi, Saariselkä and Helsinki, with a real icebreaker cruise in the middle. Rooms, transfers, menus, activities and tour managers, all at temperatures that test friendships.",
-    facts: ["About 92 participants", "Rovaniemi, Kemi, Saariselkä, Helsinki", "Icebreaker cruise"], n: 0, big: "BRRR", small: "92 guests, one icebreaker" },
+    body: "A seven-day VIP trip through Finland in April 2026 for 40+ guests: Rovaniemi, Kemi, Saariselkä and Helsinki, with a real icebreaker cruise in the middle. Rooms, transfers, menus, activities and tour managers, all at temperatures that test friendships.",
+    facts: ["40+ VIP guests, seven days", "Rovaniemi, Kemi, Saariselkä, Helsinki", "Icebreaker cruise"], n: 0, big: "BRRR", small: "40+ guests, one icebreaker" },
   { id: "shesteams", w: 4, t: "SheSTEAMs", script: "volunteering", role: "Volunteer project manager, PWN Norway",
     line: "Unpaid. Best paid work I do.",
     body: "With PWN Norway I organised the SheSTEAMs hackathon in Oslo and wrote its \"How might we use AI to\" challenges. I also worked on the marketing for SheSTEAMs 2026 in Stavanger and Oslo: outreach, testimonials, social media and partners.",
@@ -159,6 +159,22 @@ const OUCH = ["Noted in the risk register.", "This was not in the brief.", "Fine
 const WET = ["Wet, but on schedule.", "Not the water feature we planned.", "Quick swim. Moving on."];
 
 const CV = {
+  key: [
+    ["2026", "Asian Paints, fjord Norway", "633 guests in two groups", "Boats on the Lysefjord, AV and technical production for the gala evenings"],
+    ["2026", "VIP programme, Finland", "40+ guests, seven days, four destinations", "Programme design and operations, from rooms and transfers to restaurants and activities"],
+    ["2025", "AIA Singapore, Oslo", "Five-day programme with a gala dinner for 1,000", "Gala project management: stage and tech, entertainment, seating"],
+    ["2023", "PUMA House, World Athletics Championships", "Athlete lounge and press conferences in Budapest", "Concept, creative lead and on-site management"],
+    ["2017", "Satya Nadella in Hungary", "Three-day visit, from university events to major conferences", "Managed the visit, within five years on the Microsoft account"],
+    ["3 years", "NNG Christmas and Family Days", "2,000+ guests", "Co-director, from stage choreography to full production"]
+  ],
+  ai: [
+    ["This CV", "A platform game with 24 stages, in plain JavaScript", "https://github.com/lucsaaa/lucsaaa.github.io"],
+    ["Norsk A2 Kortstokk", "Norwegian course with 285 words, 1,161 audio clips and nine ways to practise", "https://lucsaaa.github.io/norsk-a2-kortstokk/"],
+    ["Yarn tools", "Finds where a crochet row went wrong, plus two knitting patterns of mine with a row tracker", "https://lucsaaa.github.io/lucza-yarn-tools/"],
+    ["The Thought Workshop", "A to-do board that plans the day around the energy you have", "https://thought-forge-workshop.lovable.app"],
+    ["Ye Olde Translator", "Modern English in, medieval English out, in 19 voices", "https://thee-thy-translator.lovable.app"],
+    ["Home screen widgets", "Three iPhone widgets, from the weather to Norwegian idioms", "https://github.com/lucsaaa/home-screen-widgets"]
+  ],
   jobs: [
     ["2025 to now", "Senior Event Project Manager", "The MICE Guru, Stavanger", "DMC operations and end-to-end event logistics across Norway and Scandinavia."],
     ["2022 to 2025", "Creative and Marketing Director", "Hello Agency", "Led a team of 10+ creatives and award-winning campaigns for HoReCa, IT and tourism."],
