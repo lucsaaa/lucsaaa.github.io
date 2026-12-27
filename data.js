@@ -183,6 +183,12 @@ const CV = {
     ["2019", "Lollipop creative award, bronze", "Hello Shooting", "Self-promotion category, with Hello Event"],
     ["2016", "Event Organizer of the Year", "Hello Event", "Picked by the agency"]
   ],
+  web: [
+    ["RUNFEST 2026", "web-runfest", "https://www.bookings.themiceguru.com/runfest"],
+    ["RUNFEST day tours", "web-runfest-tours", "https://www.bookings.themiceguru.com/runfest"],
+    ["FIG Working Week 2027", "web-fig", "https://www.bookings.themiceguru.com/fig2027"],
+    ["FIG day experiences", "web-fig-days", "https://www.bookings.themiceguru.com/fig2027"]
+  ],
   ai: [
     ["This CV", "A platform game with 25 stages, in plain JavaScript", "https://github.com/lucsaaa/lucsaaa.github.io"],
     ["Norway Compass", "Seven questions about an event, and a needle that points to where in Norway it belongs", "https://lucsaaa.github.io/norway-compass/"],
@@ -196,7 +202,7 @@ const CV = {
     ["Home screen widgets", "Three iPhone widgets, from the weather to Norwegian idioms", "https://github.com/lucsaaa/home-screen-widgets"]
   ],
   jobs: [
-    ["2025 to now", "Senior Event Project Manager", "The MICE Guru, Stavanger", "Event production and logistics across Norway and the rest of the Nordics, for clients such as Asian Paints, AIA, ICICI and Volkswagen."],
+    ["2025 to now", "Senior Event Project Manager", "The MICE Guru, Stavanger", "Event production and logistics across Norway and the rest of the Nordics, for clients such as Asian Paints, AIA, ICICI and Volkswagen. Also built the company's booking site and its internal CMS."],
     ["2022 to 2025", "Creative and Marketing Director", "Hello Agency", "Led a team of 10+ creatives and award-winning campaigns for HoReCa, IT and tourism."],
     ["2021 to 2022", "Communications and Event Expert", "Astron Informatics", "Better internal and external communication in an agile IT company."],
     ["2020 to 2021", "Senior Account Manager", "DIGIC Pictures", "Key gaming accounts: Activision, Ubisoft, Tencent and Riot Games."],
