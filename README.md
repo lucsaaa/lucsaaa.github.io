@@ -1,6 +1,6 @@
 # The playable portfolio
 
-About 15 years of events and campaigns, as a platform game. You run from Budapest to Stavanger and switch on 24 dark stages, one per project.
+My events and campaigns since 2012, as a platform game. You run from Budapest to Stavanger and switch on 24 dark stages, one per project.
 
 **[Play it here](https://lucsaaa.github.io)** on a phone or a computer. No time? There is a button for that too, it goes straight to the work.
 
