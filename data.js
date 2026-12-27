@@ -138,7 +138,7 @@ const SECRETS = [
   { id: "tower", t: "Air traffic control", s: "I took FEAST, the test they use to pick air traffic controllers." },
   { id: "sitar", t: "Instruments", s: "I've learned a lot of instruments. Please don't ask for a concert." },
   { id: "games", t: "Video games", s: "Baldur's Gate 3, God of War, Tekken 3. And yes, I worked in the industry too." },
-  { id: "yarn", t: "Yarn", s: "Knitting, crochet, macramé. Hungarian tulips and Norwegian stars, in the same scarf." },
+  { id: "yarn", t: "Yarn", s: "Knitting, crochet, macramé, nålbinding. If it involves yarn, I'm in." },
   { id: "camera", t: "Photography", s: "Fujifilm in hand, Norway in front. The results are on Instagram, @lucsaa." }
 ];
 
