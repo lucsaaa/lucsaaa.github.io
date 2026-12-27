@@ -175,7 +175,7 @@ function frame(now) {
 }
 function tickGame(dt) {
   T += dt; dtF = dt || 1 / 60; gy += (gyT - gy) * Math.min(1, dt * 6);
-  if (mode === "title") { if (!calm) titleX += dt * 95; cam = titleX - VW / 2; camY = 0; if (titleX > SHOWS[23].x + 400) titleX = SHOWS[0].x; drawCast(); }
+  if (mode === "title") { if (!calm) titleX += dt * 95; cam = titleX - VW / 2; camY = 0; if (titleX > SHOWS[SHOWS.length - 1].x + 400) titleX = SHOWS[0].x; drawCast(); }
   else {
     for (let r = dt; r > 0; r -= 1 / 120) step(Math.min(r, 1 / 120));
     for (const q of plats) if (q.mv) q.x = q.ox + Math.sin(T * 1.1) * q.mv;
@@ -193,7 +193,7 @@ function tickGame(dt) {
   }
   c.setTransform(Z * dpr, 0, 0, Z * dpr, 0, 0); world();
 }
-let titleX = SHOWS[7].x - 60, shownEnd = false;
+let titleX = SHOWS.find(s => s.id === "w").x - 60, shownEnd = false;
 
 // ---- title cast
 CHARS.forEach(q => { const b = document.createElement("button"); b.setAttribute("role", "radio"); b.dataset.c = q.id; b.setAttribute("aria-label", q.name + ". " + q.perk); b.append(document.createElement("canvas")); b.onclick = () => choose(q.id); $("cast").append(b); });
@@ -234,10 +234,10 @@ function work() {
 }
 const row = (a, b, d, e) => `<div><time>${a}</time><b>${b}</b><p>${[d, e].filter(Boolean).join(". ")}</p></div>`, chip = a => a.map(s => `<li>${s}</li>`).join("");
 function about() {
-  $("key").innerHTML = CV.key.map(j => row(j[0], j[1], j[2], j[3])).join(""); $("vol").innerHTML = CV.vol.map(j => row(j[0], j[1], j[2], j[3])).join(""); $("ai").innerHTML = CV.ai.map(a => `<div><b><a href="${a[2]}" target="_blank" rel="noopener">${a[0]}</a></b><p>${a[1]}</p></div>`).join(""); $("jobs").innerHTML = CV.jobs.map(j => row(j[0], j[1], j[2], j[3])).join(""); $("edu").innerHTML = CV.edu.map(j => row(j[0], j[1], j[2])).join(""); $("langs").innerHTML = CV.langs.map(l => `<div><b>${l[0]}</b><p>${l[1]}</p></div>`).join(""); $("tools").innerHTML = chip(CV.tools); $("fields").innerHTML = chip(CV.fields); $("certs").innerHTML = chip(CV.certs); $("skills").innerHTML = SKILLS.map(s => `<li class="${save.sk.includes(s) ? "got" : ""}">${s}</li>`).join("");
+  $("key").innerHTML = CV.key.map(j => row(j[0], j[1], j[2], j[3])).join(""); $("vol").innerHTML = CV.vol.map(j => row(j[0], j[1], j[2], j[3])).join(""); $("ai").innerHTML = CV.ai.map(a => `<div><b><a href="${a[2]}" target="_blank" rel="noopener">${a[0]}</a></b><p>${a[1]}</p></div>`).join(""); $("jobs").innerHTML = CV.jobs.map(j => row(j[0], j[1], j[2], j[3])).join(""); $("awards").innerHTML = CV.awards.map(j => row(j[0], j[1], j[2], j[3])).join(""); $("edu").innerHTML = CV.edu.map(j => row(j[0], j[1], j[2])).join(""); $("langs").innerHTML = CV.langs.map(l => `<div><b>${l[0]}</b><p>${l[1]}</p></div>`).join(""); $("tools").innerHTML = chip(CV.tools); $("fields").innerHTML = chip(CV.fields); $("certs").innerHTML = chip(CV.certs); $("skills").innerHTML = SKILLS.map(s => `<li class="${save.sk.includes(s) ? "got" : ""}">${s}</li>`).join("");
   $("off").innerHTML = SECRETS.map(s => `<div><canvas width="116" height="116" data-i="${s.id}"></canvas><div style="display:block;padding:0"><b>${s.t}</b><p>${s.s}</p></div></div>`).join(""); document.querySelectorAll("#off canvas").forEach(e => { const q = e.getContext("2d"); q.translate(58, 58); q.scale(2.1, 2.1); secret(q, e.dataset.i, 0); });
 }
-function endScreen() { const m = Math.max(1, Math.round((Date.now() - startT) / 60000)); $("score").hidden = false; $("score").innerHTML = `<div><b>${save.lit.length}/${SHOWS.length}</b>shows lit</div><div><b>${save.sk.length}/${SKILLS.length}</b>skills collected</div><div><b>${save.sec.length}/${SECRETS.length}</b>off duty secrets</div><div><b>${save.foes}</b>problems solved in ${m} min</div>`; $("ll").textContent = save.lit.length === 24 ? "Every show is lit and nobody asked where the toilets are. Imagine what we could do with a real brief." : "You made it to the lighthouse. Got an event, a campaign or an impossible Tuesday? Good. I like those."; open("contact"); }
+function endScreen() { const m = Math.max(1, Math.round((Date.now() - startT) / 60000)); $("score").hidden = false; $("score").innerHTML = `<div><b>${save.lit.length}/${SHOWS.length}</b>shows lit</div><div><b>${save.sk.length}/${SKILLS.length}</b>skills collected</div><div><b>${save.sec.length}/${SECRETS.length}</b>off duty secrets</div><div><b>${save.foes}</b>problems solved in ${m} min</div>`; $("ll").textContent = save.lit.length === SHOWS.length ? "Every show is lit and nobody asked where the toilets are. Imagine what we could do with a real brief." : "You made it to the lighthouse. Got an event, a campaign or an impossible Tuesday? Good. I like those."; open("contact"); }
 $("cmail").onclick = () => window.open("https://www.linkedin.com/in/urbanluca/", "_blank", "noopener");
 
 // ---- input

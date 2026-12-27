@@ -1,6 +1,6 @@
 # The playable portfolio
 
-15+ years of events and campaigns, as a platform game. You run from Budapest to Stavanger and switch on 24 dark stages, one per project.
+15+ years of events and campaigns, as a platform game. You run from Budapest to Stavanger and switch on 25 dark stages, one for each picked project.
 
 **[Play it here](https://lucsaaa.github.io)** on a phone or a computer. No time? There is a button for that too, it goes straight to the work.
 
@@ -9,11 +9,11 @@
 ## What is inside
 
 - 3 characters to pick from: The Producer runs faster, The Creative Director floats, The Maker jumps higher
-- 5 worlds, 25 projects, each with its own story, photos and video link where there is one
+- 5 worlds, 25 picked projects, each with its own story, photos and video link where there is one
 - 8 golden items about me, hidden in the levels
 - Enemies you may know: scope creep, the Friday 16:59 email, the rain forecast, the missing adapter
 - A boss called "one small change"
-- A gallery of all the projects and an About page that works as a CV
+- A gallery of the projects and an About page that works as a CV
 
 ![A stage in the game](docs/stage.jpg)
 
