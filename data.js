@@ -9,9 +9,9 @@ const WORLDS = [
 ];
 
 const SHOWS = [
-  { id: "fashion", w: 0, t: "Fashion", script: "event", role: "Planning, sponsors, stage direction, tech",
+  { id: "fashion", w: 0, t: "Fashion", script: "event", role: "Runway, backstage, stage direction, tech",
     line: "Where I learned that \"five minutes\" is a state of mind.",
-    body: "Major fashion shows for ELLE and Marie Claire. I assisted with creative planning, sponsor coordination, stage direction and technical production. Fashion keeps coming back into my career, and I keep letting it.",
+    body: "Runway shows for ELLE and Marie Claire, then more fashion shows at Hello Agency: creative planning, sponsors, stage direction and the technical side, from rehearsal to the last walk. Fashion keeps coming back into my career, and I keep letting it.",
     facts: ["ELLE", "Marie Claire", "Runway and backstage"], n: 2, cap: ["The ELLE runway", "Marie Claire show"],
     link: ["Watch the video", "https://www.youtube.com/watch?v=-_s7oRR4cmo"] },
   { id: "auto", w: 0, t: "Automotive", script: "event", role: "Brand experiences and VIP hospitality",
@@ -122,14 +122,18 @@ const SHOWS = [
     line: "I booked an icebreaker. As one does.",
     body: "A seven-day VIP trip through Finland in April 2026 for 40+ guests: Rovaniemi, Kemi, Saariselkä and Helsinki, with a real icebreaker cruise in the middle. Rooms, transfers, menus, activities and tour managers, all at temperatures that test friendships.",
     facts: ["40+ VIP guests, seven days", "Rovaniemi, Kemi, Saariselkä, Helsinki", "Icebreaker cruise"], n: 0, big: "BRRR", small: "40+ guests, one icebreaker" },
-  { id: "shesteams", w: 4, t: "SheSTEAMs", script: "volunteering", role: "Volunteer project manager, PWN Norway",
+  { id: "iceland", w: 4, t: "Fire & Ice", script: "ICICI", role: "Four-day production in Reykjavík",
+    line: "Fire one night, ice the next. Same room.",
+    body: "Four days of production in Reykjavík in October 2026 for ICICI: two themed gala nights in the same room, Fire & Ice on the first and the Aurora Ball on the second. Décor sourced in Iceland, fire effects, and one room that changed its whole personality overnight.",
+    facts: ["Reykjavík, October 2026", "Fire & Ice, Aurora Ball", "Two themed gala nights"], n: 0, big: "FIRE & ICE", small: "two gala nights, one room" },
+  { id: "shesteams", w: 4, t: "SheSTEAMs", script: "volunteering", role: "Creative Producer, PWN Norway",
     line: "Unpaid. Best paid work I do.",
-    body: "With PWN Norway I organised the SheSTEAMs hackathon in Oslo and wrote its \"How might we use AI to\" challenges. I also worked on the marketing for SheSTEAMs 2026 in Stavanger and Oslo: outreach, testimonials, social media and partners.",
-    facts: ["Oslo hackathon", "PWN Norway", "Outreach and social media"], n: 0, big: "HOW MIGHT WE?", small: "SheSTEAMs hackathon, Oslo" }
+    body: "I'm the Creative Producer of SheSTEAMs in Stavanger, the AI programme for women run by PWN Norway: the creative side and the marketing, and still on site at every event. Before that I was a project manager there, organised the Oslo hackathon and wrote its \"How might we use AI to\" challenges, and worked on the marketing for SheSTEAMs 2026 in Stavanger and Oslo.",
+    facts: ["Creative Producer, Stavanger", "Oslo hackathon", "PWN Norway"], n: 0, big: "HOW MIGHT WE?", small: "SheSTEAMs hackathon, Oslo" }
 ];
 
 // Skills picked up along the way
-const SKILLS = ["Crisis management", "Stage direction", "Budget management", "Stakeholder management", "Creative direction", "Negotiation", "Art direction", "Team leadership", "Video production", "Client relations", "PR and media", "Visual storytelling", "Social media strategy", "Brand identity", "Employer branding", "Photography", "Performance marketing", "SEO and SEM", "Shopify", "Adobe Creative Cloud", "AI tools", "Notion", "Project management", "Cultural awareness", "Agile", "Python and SQL (in progress)"];
+const SKILLS = ["Crisis management", "Stage direction", "Budget management", "Stakeholder management", "Creative direction", "Negotiation", "Art direction", "Team leadership", "Mentoring", "Video production", "Client relations", "PR and media", "Visual storytelling", "Social media strategy", "Brand identity", "Employer branding", "Photography", "Performance marketing", "SEO and SEM", "Shopify", "Adobe Creative Cloud", "AI tools", "Notion", "Project management", "Cultural awareness", "Agile", "Python and SQL (in progress)"];
 
 const SECRETS = [
   { id: "drive", t: "Driving", s: "Driving licence: yes. Very good driver: also yes." },
@@ -160,15 +164,22 @@ const WET = ["Wet, but on schedule.", "Not the water feature we planned.", "Quic
 
 const CV = {
   key: [
+    ["2012 to 2020", "Fashion shows", "Runway shows for ELLE and Marie Claire, then for brands at Hello Agency", "Stage direction, backstage, sponsors and technical production"],
+    ["2026", "ICICI, Iceland", "Four-day production in Reykjavík", "Two themed gala nights, Fire & Ice and the Aurora Ball, with décor and fire effects"],
     ["2026", "Asian Paints, fjord Norway", "633 guests in two groups", "Boats on the Lysefjord, AV and technical production for the gala evenings"],
-    ["2026", "VIP programme, Finland", "40+ guests, seven days, four destinations", "Programme design and operations, from rooms and transfers to restaurants and activities"],
     ["2025", "AIA Singapore, Oslo", "Five-day programme with a gala dinner for 1,000", "Gala project management: stage and tech, entertainment, seating"],
     ["2023", "PUMA House, World Athletics Championships", "Athlete lounge and press conferences in Budapest", "Concept, creative lead and on-site management"],
+    ["2026", "VIP programme, Finland", "40+ guests, seven days, four destinations", "Programme design and operations, from rooms and transfers to restaurants and activities"],
     ["2017", "Satya Nadella in Hungary", "Three-day visit, from university events to major conferences", "Managed the visit, within five years on the Microsoft account"],
     ["3 years", "NNG Christmas and Family Days", "2,000+ guests", "Co-director, from stage choreography to full production"]
   ],
+  vol: [
+    ["Dec 2026 to now", "Creative Producer, SheSTEAMs", "PWN Norway, Stavanger", "The creative side and the marketing of the programme, and still on site at every event"],
+    ["Dec 2026 to now", "Stage and tech crew", "Folken, Stavanger", "The student culture house and concert venue: stage, sound and light, plus hospitality and photo"],
+    ["2026", "Project manager, SheSTEAMs", "PWN Norway, Oslo and Stavanger", "Organised the Oslo hackathon, wrote its AI challenges and worked on the marketing for SheSTEAMs 2026"]
+  ],
   ai: [
-    ["This CV", "A platform game with 24 stages, in plain JavaScript", "https://github.com/lucsaaa/lucsaaa.github.io"],
+    ["This CV", "A platform game with 25 stages, in plain JavaScript", "https://github.com/lucsaaa/lucsaaa.github.io"],
     ["Norsk A2 Kortstokk", "Norwegian course with 285 words, 1,161 audio clips and nine ways to practise", "https://lucsaaa.github.io/norsk-a2-kortstokk/"],
     ["Yarn tools", "Finds where a crochet row went wrong, plus two knitting patterns of mine with a row tracker", "https://lucsaaa.github.io/lucza-yarn-tools/"],
     ["The Thought Workshop", "A to-do board that plans the day around the energy you have", "https://thought-forge-workshop.lovable.app"],

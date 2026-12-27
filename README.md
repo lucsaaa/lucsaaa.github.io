@@ -9,7 +9,7 @@
 ## What is inside
 
 - 3 characters to pick from: The Producer runs faster, The Creative Director floats, The Maker jumps higher
-- 5 worlds, 24 projects, each with its own story, photos and video link where there is one
+- 5 worlds, 25 projects, each with its own story, photos and video link where there is one
 - 8 golden items about me, hidden in the levels
 - Enemies you may know: scope creep, the Friday 16:59 email, the rain forecast, the missing adapter
 - A boss called "one small change"
