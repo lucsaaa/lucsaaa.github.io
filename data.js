@@ -15,7 +15,7 @@ const SHOWS = [
     facts: ["ELLE", "Marie Claire", "Runway and backstage"], n: 2, cap: ["The ELLE runway", "Marie Claire show"],
     link: ["Watch the video", "https://www.youtube.com/watch?v=-_s7oRR4cmo"] },
   { id: "auto", w: 0, t: "Automotive", script: "event", role: "Brand experiences and VIP hospitality",
-    line: "I have no car. I have parked several hundred.",
+    line: "We went to the Hungaroring and came back with a Guinness World Record.",
     body: "From the Audi Golf Academy and Blue Ribbon sailing race activations to VIP hospitality at GMT events. The proud one: Volkswagen's gatherings at the Hungaroring, including a successful Guinness World Record attempt. Later came campaigns and events for Continental.",
     facts: ["Guinness World Record attempt, successful", "Hungaroring", "Audi, Volkswagen, Continental"], n: 2, cap: ["Yes, those are cars", "Audi on site"] },
 
@@ -50,7 +50,7 @@ const SHOWS = [
     facts: ["First W in Hungary", "5 venues at once", "Hungarian Dance Academy"], n: 3, cap: ["DJ in the jungle", "The mural room", "Cocktails and a game"],
     link: ["Watch the video", "https://vimeo.com/877762713"] },
   { id: "puma", w: 1, t: "PUMA House", script: "event", role: "Concept, creative lead, onsite management",
-    line: "I got tired just looking at the athletes.",
+    line: "A living room for some of the fastest people on earth.",
     body: "The PUMA House for the 2023 World Athletics Championships in Budapest. I created the concept, led the creative process and ran it onsite: a place for athletes to hang out and for the press to do their job.",
     facts: ["World Athletics Championships 2023", "Athlete lounge", "Press conferences"], n: 2, cap: ["The mural wall", "The lounge, race on"],
     link: ["Watch the video", "https://vimeo.com/873602187"] },
@@ -86,7 +86,7 @@ const SHOWS = [
     link: ["Watch the video", "https://vimeo.com/233548742"] },
 
   { id: "digic", w: 3, t: "DIGIC", script: "digital transformation", role: "Senior account manager, game cinematics",
-    line: "My clients had dragons. And deadlines.",
+    line: "I love video games. So I went to work for them.",
     body: "At DIGIC Pictures I managed key accounts in gaming: Activision, Ubisoft, Tencent and Riot Games. I was also in the room for motion capture, voice-over recordings and live streams with international clients, and supported creative direction in the studio.",
     facts: ["Activision, Ubisoft, Tencent, Riot Games", "Motion capture sessions", "Voice-over and live streams"], n: 0, big: "MOCAP", small: "take 27, obviously",
     link: ["Watch the video", "https://www.youtube.com/watch?v=c3Q7rJpIGaM"] },
@@ -97,9 +97,9 @@ const SHOWS = [
     link: ["Watch the video", "https://youtu.be/XXkpVSEwP50"] },
   { id: "lucza", w: 3, t: "Lucza", script: "my own brand", role: "Founder, maker, photographer, packer",
     line: "Employee of the month, every month. I'm the only one.",
-    body: "My one-person show: handmade ornaments and accessories inspired by Hungarian folklore. I do the design, the making, the webshop, the content, the product photography and the marketing. It's my creative escape and the best testing ground for new ideas.",
-    facts: ["Handmade, small batches", "Inspired by Hungarian folklore", "Everything done by me"], n: 2, cap: ["Folklore, on your head", "Macramé"], pos: ["50% 4%", "50% 30%"],
-    link: ["Open the Lucza portfolio", "https://issuu.com/lucaurban/docs/lucza_portfolio"] },
+    body: "My own small business. I started it in 2020 with macramé tiaras inspired by the párta, the traditional Hungarian headdress, and did everything myself: design, making, webshop, content, product photography and marketing.",
+    facts: ["My own business", "Macramé tiaras", "Inspired by Hungarian folklore"], n: 2, cap: ["Folklore, on your head", "Macramé"], pos: ["50% 4%", "50% 30%"],
+    link: ["Lucza on Instagram", "https://www.instagram.com/lucza.design/"], link2: ["Open the portfolio", "https://issuu.com/lucaurban/docs/lucza_portfolio"] },
   { id: "flash", w: 3, t: "Flash Award", script: "co-founded", role: "Co-founder",
     line: "Event people never get applause. So we built them a stage.",
     body: "I co-founded FLASH Award to celebrate excellence in the events industry. It grew from an idea into a respected award that brings together more than 500 professionals. Concept, partnerships, community, execution.",
@@ -107,7 +107,7 @@ const SHOWS = [
     link: ["Watch the video", "https://vimeo.com/833962625"] },
 
   { id: "mice", w: 4, t: "The MICE Guru", script: "new level", role: "Senior event project manager, since 2025",
-    line: "I moved to Norway without a car. Norway found this funny.",
+    line: "I swapped the Danube for the fjords. Excellent decision.",
     body: "I run DMC operations and end-to-end event logistics across Norway and Scandinavia: complex international programmes and incentive trips for global clients such as Volkswagen, COLT and AGI. Many suppliers, many currencies, one weather forecast nobody trusts.",
     facts: ["Norway and Scandinavia", "Incentives and corporate events", "Volkswagen, COLT, AGI"], n: 0, big: "HEI, NORGE", small: "the forecast is a suggestion" },
   { id: "saga", w: 4, t: "Saga of the North", script: "Asian Paints", role: "Event project manager and gala production",
@@ -132,12 +132,14 @@ const SHOWS = [
 const SKILLS = ["Crisis management", "Stage direction", "Budget management", "Stakeholder management", "Creative direction", "Negotiation", "Art direction", "Team leadership", "Video production", "Client relations", "PR and media", "Visual storytelling", "Social media strategy", "Brand identity", "Employer branding", "Photography", "Performance marketing", "SEO and SEM", "Shopify", "Adobe Creative Cloud", "AI tools", "Notion", "Project management", "Cultural awareness", "Agile", "Python and SQL (in progress)"];
 
 const SECRETS = [
-  { id: "camino", t: "Walking", s: "I walk for fun. Including the El Camino." },
-  { id: "chess", t: "Chess", s: "I play chess. My usual opponent is the calendar." },
-  { id: "tower", t: "Air traffic control", s: "I took on FEAST, the air traffic controller selection test. Out of curiosity." },
-  { id: "sitar", t: "Instruments", s: "I collect instruments I can't play. The neighbours like the second half." },
-  { id: "yarn", t: "Yarn", s: "Knitting, crochet, macramé. I started with macramé tiaras, because scarves were too obvious." },
-  { id: "camera", t: "Camera", s: "Fujifilm in hand, Norway in front. Still learning, enjoying all of it." }
+  { id: "drive", t: "Driving", s: "Driving licence: yes. Very good driver: also yes." },
+  { id: "chess", t: "Chess", s: "I play chess. Judit Polgár is Hungarian too, so the bar is high." },
+  { id: "camino", t: "El Camino", s: "I walked the El Camino. And 142.3 km across Scotland, in seven days." },
+  { id: "tower", t: "Air traffic control", s: "I took FEAST, the test they use to pick air traffic controllers." },
+  { id: "sitar", t: "Instruments", s: "I collect instruments I can't play. Yet." },
+  { id: "games", t: "Video games", s: "Baldur's Gate 3, God of War, Tekken 3. And yes, I worked in the industry too." },
+  { id: "yarn", t: "Yarn", s: "Knitting, crochet, macramé. Hungarian tulips and Norwegian stars, in the same scarf." },
+  { id: "camera", t: "Photography", s: "Fujifilm in hand, Norway in front. The results are on Instagram, @lucsaa." }
 ];
 
 const CHARS = [
@@ -172,6 +174,6 @@ const CV = {
   ],
   certs: ["The Fundamentals of Digital Marketing, Google", "Foundations of Project Management", "Total Quality Manager (TQM)", "Applied PPC Marketing", "Digital Content Strategy", "Event Management Excellence", "Responsive Web Design, freeCodeCamp"],
   langs: [["Hungarian", "native, including the swearing"], ["English", "full professional"], ["German", "limited working"], ["Norwegian", "in progress, every day"], ["French", "elementary"]],
-  tools: ["Adobe Creative Cloud", "AI tools", "Jira, Confluence, Trello", "Notion", "ClickUp", "WordPress and CMS", "Shopify", "Google Analytics and Ads", "Microsoft Office", "Slack", "HTML basics", "Python and SQL, in progress"],
+  tools: ["Adobe Creative Cloud", "AI tools", "Jira, Confluence, Trello", "Notion", "ClickUp", "WordPress and CMS", "Shopify", "Google Analytics and Ads", "Microsoft Office", "Slack", "HTML basics", "Python and SQL, in progress", "Driving licence"],
   fields: ["Events", "Gaming", "Luxury brands and hotels", "Fashion and beauty", "Automotive", "HoReCa", "IT and technology", "E-commerce", "Entertainment"]
 };

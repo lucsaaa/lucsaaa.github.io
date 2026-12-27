@@ -17,7 +17,7 @@ const enemy = (k, a, b, y = 0) => foes.push({ k, a, b, x: (a + b) / 2, y, y0: y,
 const SECT = [
   x => { signs.push([x - 330, "RUN THIS WAY", "somebody has to turn the lights on"], [x + 60, "JUMP", "twice, if one is not enough"]); tok(x + 60, -185); plat(x + 270, -108, 150); tok(x + 345, -160); },
   x => { plat(x + 110, -108, 130); plat(x + 300, -205, 140); tok(x + 370, -258); enemy("creep", x + 90, x + 560); },
-  x => { gaps.push({ x: x + 230, w: 150 }); tok(x + 305, -165); enemy("mail", x + 430, x + 600, -46); },
+  x => { gaps.push({ x: x + 230, w: 150 }); sec(x + 90, -185); tok(x + 305, -165); enemy("mail", x + 430, x + 600, -46); },
   x => { springs.push(x + 150); plat(x + 235, -300, 180); sec(x + 325, -345); tok(x + 150, -240); enemy("cable", x + 300, x + 580); },
   x => { gaps.push({ x: x + 130, w: 130 }, { x: x + 370, w: 130 }); tok(x + 315, -118); coffees.push({ x: x + 575, y: -40 }); },
   x => { plat(x + 210, -112, 210); tok(x + 315, -165); enemy("rain", x + 90, x + 560, -46); },

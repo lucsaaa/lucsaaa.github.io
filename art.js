@@ -231,7 +231,9 @@ function foe(c, f, t) {
 function secret(c, id, t) { // golden personal items
   const g = "#ffc93c", d = "#17161a"; c.save(); c.translate(0, Math.sin(t * 2.4) * 5); c.globalAlpha = .28; dot(c, 0, 0, 33 + Math.sin(t * 4) * 3, g); c.globalAlpha = 1; dot(c, 0, 0, 24, g); dot(c, 0, 0, 20, "#fff3cf");
   if (id === "camino") curve(c, "M-8 -13 L2 -13 L3 1 Q13 2 14 9 L-9 9 Z", d); if (id === "chess") curve(c, "M-9 12 L9 12 Q8 4 5 0 Q11 -8 2 -14 L0 -10 Q-10 -6 -9 1 L-3 -1 Q-7 5 -9 12Z", d); if (id === "tower") { poly(c, [-9, -13, 9, -13, 6, -4, -6, -4], d); poly(c, [-3, -4, 3, -4, 5, 13, -5, 13], d); }
-  if (id === "sitar") { dot(c, -5, 7, 7, d); line(c, [-3, 4, 11, -13], d, 3.4); dot(c, -5, 7, 2.4, "#fff3cf"); } if (id === "yarn") yarn(c, 0, 0, 13, RED, f => f); if (id === "camera") { box(c, -13, -7, 26, 17, d, 3); box(c, -6, -11, 10, 5, d, 1); dot(c, 0, 2, 6.4, "#c9ccd2"); dot(c, 0, 2, 3.6, d); } c.restore();
+  if (id === "sitar") { dot(c, -5, 7, 7, d); line(c, [-3, 4, 11, -13], d, 3.4); dot(c, -5, 7, 2.4, "#fff3cf"); } if (id === "yarn") yarn(c, 0, 0, 13, RED, f => f);
+  if (id === "drive") { c.strokeStyle = d; c.lineWidth = 4; c.beginPath(); c.arc(0, 0, 12, 0, 7); c.stroke(); line(c, [-11, -1, 11, -1], d, 3.6); line(c, [0, 0, 0, 11], d, 3.6); dot(c, 0, 0, 4.6, d); dot(c, 0, 0, 1.9, "#fff3cf"); }
+  if (id === "games") { box(c, -14, -7, 28, 13, d, 6); dot(c, -9.5, 5, 5.4, d); dot(c, 9.5, 5, 5.4, d); line(c, [-11, -1, -4, -1], "#fff3cf", 2.4); line(c, [-7.5, -4.5, -7.5, 2.5], "#fff3cf", 2.4); dot(c, 5.4, .6, 1.9, "#fff3cf"); dot(c, 9.6, -2.6, 1.9, RED); } if (id === "camera") { box(c, -13, -7, 26, 17, d, 3); box(c, -6, -11, 10, 5, d, 1); dot(c, 0, 2, 6.4, "#c9ccd2"); dot(c, 0, 2, 3.6, d); } c.restore();
 }
 function lighthouse(c, on, t) {
   curve(c, "M-190 8 Q-170 -34 -110 -40 Q-60 -66 0 -62 Q80 -64 120 -34 Q180 -28 200 8Z", "#24404d"); curve(c, "M-110 -40 Q-60 -66 0 -62 Q80 -64 120 -34 Q60 -46 0 -44 Q-60 -44 -110 -40Z", "#f2f7f5");
