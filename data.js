@@ -191,6 +191,8 @@ const CV = {
   ],
   ai: [
     ["This CV", "A platform game with 25 stages, in plain JavaScript", "https://github.com/lucsaaa/lucsaaa.github.io"],
+    ["Luca's kitchen", "My week in black and white, with a menu generator that looks into the fridge first", "https://lucsaaa.github.io/showcase/#kitchen"],
+    ["Loose Threads", "A cosy game that runs on my real to-do list and pays me in tea", "https://lucsaaa.github.io/showcase/#threads"],
     ["Norway Compass", "Seven questions about an event, and a needle that points to where in Norway it belongs", "https://lucsaaa.github.io/norway-compass/"],
     ["Norsk A2 Kortstokk", "Norwegian course with 285 words, 1,161 audio clips and nine ways to practise", "https://lucsaaa.github.io/norsk-a2-kortstokk/"],
     ["Yarn tools", "Finds where a crochet row went wrong, plus two knitting patterns of mine with a row tracker", "https://lucsaaa.github.io/lucza-yarn-tools/"],
